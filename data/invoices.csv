@@ -1,0 +1,6 @@
+InvoiceNo,Customer,Amount
+INV001,Nikhil,1200
+INV002,Rahul,5000
+INV003,Aman,800
+INV004,,900
+INV005,Priya,-100

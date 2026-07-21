@@ -1,0 +1,6 @@
+InvoiceNo,Status,Reason
+INV001,Success,-
+INV002,Success,-
+INV003,Success,-
+INV004,Failed,Customer Missing
+INV005,Failed,Invalid Amount
