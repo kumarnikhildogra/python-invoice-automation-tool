@@ -1,8 +1,8 @@
 # Invoice CSV to API Automation Tool
 
-Accountant har roz Excel/CSV se invoices manually software me enter karta hai.
-Ye tool us process ko automate karta hai — CSV padhta hai, data validate karta hai,
-JSON me convert karke REST API par POST karta hai, aur ek report generate karta hai.
+Accountants manually enter invoices from Excel/CSV into software every day.
+This tool automates that process — it reads the CSV, validates the data,
+converts it to JSON, POSTs it to a REST API, and generates a report.
 
 ## Flow
 
@@ -60,16 +60,16 @@ invoice-automation-tool/
 python main.py
 ```
 
-Script `data/invoices.csv` padhega, har row validate karega, valid invoices ko
-`https://dummyjson.com/posts/add` par POST karega, aur `reports/report.csv`
-generate karega.
+The script reads `data/invoices.csv` (or `.xlsx`), validates each row, POSTs
+valid invoices to `https://dummyjson.com/posts/add`, and generates
+`reports/report.csv`.
 
 ## Validation Rules
 
-| Rule                | Reason if Failed     |
-|----------------------|----------------------|
-| Customer name empty  | `Customer Missing`   |
-| Amount <= 0 or invalid | `Invalid Amount`   |
+| Rule                   | Reason if Failed     |
+|------------------------|-----------------------|
+| Customer name empty    | `Customer Missing`   |
+| Amount <= 0 or invalid | `Invalid Amount`     |
 
 ## Sample Console Output
 
@@ -101,13 +101,16 @@ INV005,Failed,Invalid Amount
 
 ## Notes
 
-- API endpoint `https://dummyjson.com/posts/add` ek dummy/test API hai — real
-  invoices ko apne actual accounting software/API endpoint se replace karein
-  (`API_URL` variable in `main.py`).
-- Agar API authentication chahiye (API key/token), to `post_invoice()` function
-  me `headers={"Authorization": "Bearer <token>"}` add kar sakte hain.
-- CSV column names (`InvoiceNo`, `Customer`, `Amount`) case-sensitive hain —
-  apne real CSV ke hisaab se `main.py` me adjust karein.
+- The API endpoint `https://dummyjson.com/posts/add` is a dummy/test API —
+  replace it with your actual accounting software's API endpoint
+  (`API_URL` variable in `main.py`) for real use.
+- If the real API requires authentication, add
+  `headers={"Authorization": "Bearer <token>"}` inside the `post_invoice()`
+  function.
+- Column names (`InvoiceNo`, `Customer`, `Amount`) are case-sensitive —
+  adjust them in `main.py` to match your real file if needed.
+- Both CSV and Excel (`.xlsx`/`.xls`) input files are supported — set
+  `INPUT_FILE` in `main.py` to point at whichever file you're using.
 
 ## Skills Covered
 
@@ -116,7 +119,7 @@ INV005,Failed,Invalid Amount
 - Requests
 - REST API Integration
 - JSON
-- CSV Processing
+- CSV/Excel Processing
 - Data Automation
 - Error Handling
 
@@ -124,6 +127,6 @@ INV005,Failed,Invalid Amount
 
 ## Author
 
-**Nikhil Kumar Dogra**
+*Nikhil Kumar Dogra*
 
 Copyright (c) 2026 Nikhil Kumar Dogra. All rights reserved.
