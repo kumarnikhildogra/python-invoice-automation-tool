@@ -69,8 +69,7 @@ generate karega.
 | Rule                | Reason if Failed     |
 |----------------------|----------------------|
 | Customer name empty  | `Customer Missing`   |
-| Amount <= 0 or invalid | `Invalid Amount`   |git add .
-
+| Amount <= 0 or invalid | `Invalid Amount`   |
 
 ## Sample Console Output
 
