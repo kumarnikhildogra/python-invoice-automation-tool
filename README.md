@@ -1,7 +1,7 @@
 # Invoice CSV to API Automation Tool
 
 Accountants manually enter invoices from Excel/CSV into software every day.
-This tool automates that process — it reads the CSV, validates the data,
+This tool automates that process it reads the CSV, validates the data,
 converts it to JSON, POSTs it to a REST API, and generates a report.
 
 ## Flow
